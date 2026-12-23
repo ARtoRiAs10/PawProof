@@ -1,0 +1,37 @@
+/* All colours, radii and spacing tokens live here so the look is easy to change. */
+:root {
+  --color-bg: #fbf7f1;
+  --color-surface: #fffdf9;
+  --color-surface-alt: #f5eee4;
+  --color-ink: #2e2620;
+  --color-muted: #6b5e54;
+  --color-border: #e6dacd;
+  --color-primary: #b5542d;
+  --color-primary-dark: #8f3f1f;
+  --color-primary-soft: #f9e7dc;
+  --color-accent: #2f6f5e;
+  --color-accent-soft: #e3f1ec;
+  --color-danger: #a33a32;
+  --color-danger-soft: #fbe6e4;
+  --color-warning: #9a5f08;
+  --color-warning-soft: #fff1d6;
+  --color-success: #2f6f4e;
+  --color-success-soft: #e2f2e9;
+  --color-sandbox-bg: #fff3cd;
+  --color-sandbox-ink: #6b4e00;
+  --color-focus: #1f5f8b;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-card: 0 6px 22px rgba(70, 45, 25, 0.07);
+  --max-width: 1120px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+}

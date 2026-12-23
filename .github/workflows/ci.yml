@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ml:
+    name: ML tests and evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ML dependencies
+        run: pip install -e "./ml" pytest
+      - name: Run ML unit tests
+        working-directory: ml
+        run: python -m pytest -q tests
+      - name: Run evaluation on synthetic test set
+        working-directory: ml
+        run: python -m evaluation.run_eval
+      - name: Upload evaluation metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: ml-metrics
+          path: |
+            ml/artifacts/metrics.json
+            docs/ml-evaluation.md
+
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: pawproof
+          POSTGRES_PASSWORD: pawproof
+          POSTGRES_DB: pawproof_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pawproof -d pawproof_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -e "./ml" -e "./backend[dev]"
+      - name: Run backend tests
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://pawproof:pawproof@localhost:5432/pawproof_test
+          BCRYPT_ROUNDS: "4"
+          RATE_LIMIT_ENABLED: "false"
+        run: python -m pytest -q tests
+
+  frontend-e2e:
+    name: Frontend build, unit, e2e and accessibility
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: pawproof
+          POSTGRES_PASSWORD: pawproof
+          POSTGRES_DB: pawproof
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pawproof -d pawproof"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Tesseract
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend + ML dependencies
+        run: pip install -e "./ml" -e "./backend[dev]"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck and unit tests
+        working-directory: frontend
+        run: npm run typecheck && npm run test:unit
+      - name: Build frontend
+        working-directory: frontend
+        env:
+          API_URL: http://127.0.0.1:8000
+        run: npm run build
+      - name: Install Playwright Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Seed demo database
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://pawproof:pawproof@localhost:5432/pawproof
+          SECRET_KEY: ci-secret-key
+        run: python scripts/seed.py
+      - name: Start API and web servers
+        run: |
+          cd backend
+          DATABASE_URL=postgresql+psycopg://pawproof:pawproof@localhost:5432/pawproof SECRET_KEY=ci-secret-key \
+            nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/api.log 2>&1 &
+          cd ../frontend
+          API_URL=http://127.0.0.1:8000 nohup npm run start > /tmp/web.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/health >/dev/null && curl -fsS http://127.0.0.1:3000 >/dev/null && break
+            sleep 2
+          done
+      - name: Run Playwright e2e + accessibility tests
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+        run: npx playwright test
+      - name: Reseed demo data before screenshots
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+psycopg://pawproof:pawproof@localhost:5432/pawproof
+          SECRET_KEY: ci-secret-key
+        run: python scripts/seed.py
+      - name: Capture screenshots
+        working-directory: frontend
+        env:
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+        run: npx playwright test --config=playwright.screenshots.config.ts
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/*.png
+      - name: Upload server logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-logs
+          path: |
+            /tmp/api.log
+            /tmp/web.log
+            frontend/test-results/
