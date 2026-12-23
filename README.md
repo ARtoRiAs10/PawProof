@@ -29,6 +29,18 @@ breakdown, progress, share button, donor updates and **sandbox-only** payments.
 > work without a server, and reset when storage is cleared. The full stack runs locally or
 > with Docker Compose as described below. No real money or network requests are involved.
 
+## Showcase for feedback (Reddit / social)
+
+- **Desktop overview for a Reddit post:** [`screenshots/reddit-showcase-desktop.png`](./screenshots/reddit-showcase-desktop.png)
+- **Mobile overview (390px):** [`screenshots/reddit-showcase-mobile.png`](./screenshots/reddit-showcase-mobile.png)
+- **Live static demo:** https://artorias10.github.io/PawProof/
+- **Ready-to-post draft + feedback questions:** [`docs/reddit-post-draft.md`](./docs/reddit-post-draft.md)
+- Individual live captures: `screenshots/showcase-*.png` (home, campaign page, bill review,
+  reviewer queue, reviewer detail at 390px and 1440px).
+
+The showcase captures are taken from the deployed GitHub Pages build with
+`make showcase` (`frontend/scripts/showcase.spec.ts` + `backend/scripts/make_showcase.py`).
+
 ## Screenshots
 
 Playwright captures the five key screens at mobile (390px) and desktop (1440px) using
@@ -232,7 +244,7 @@ PawProof/
 │   │                        staticDemo.ts (browser-only API shim for GitHub Pages)
 │   ├── src/data/            staticDemo.json (exported seeded demo data)
 │   ├── public/static-demo/  demo media used by the static showcase
-│   ├── scripts/             Playwright screenshot capture
+│   ├── scripts/             Playwright screenshot + live showcase capture
 │   ├── tests/unit/          Vitest
 │   ├── tests/e2e/           Playwright flow + axe accessibility
 │   └── Dockerfile
