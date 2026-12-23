@@ -85,7 +85,7 @@ export default function HomePage() {
           <div className="section-head">
             <div>
               <h2 id="campaigns-heading">{copy.campaignsTitle}</h2>
-              <p className="muted small">Every campaign is human-reviewed before it appears here.</p>
+              <p className="muted small">{copy.campaignsSubtitle}</p>
             </div>
           </div>
           {error ? (

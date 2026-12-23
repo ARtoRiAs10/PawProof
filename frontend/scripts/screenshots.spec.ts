@@ -70,7 +70,7 @@ for (const vp of VIEWPORTS) {
     const publicPage = await publicCtx.newPage();
     await publicPage.goto(`${BASE}/`);
     await expect(publicPage.getByRole("heading", { name: /Help more pets/i })).toBeVisible();
-    await expect(publicPage.getByRole("heading", { name: "Mochi" })).toBeVisible();
+    await expect(publicPage.getByRole("heading", { name: "Nibble" })).toBeVisible();
     await capture(publicPage, "home", vp.name);
 
     // 2. Campaign form (demo rescuer, prefilled demo data + demo files selected).
@@ -78,7 +78,7 @@ for (const vp of VIEWPORTS) {
     const rescuerPage = await rescuerCtx.newPage();
     await login(rescuerPage, "rescuer@demo.pawproof.my");
     await rescuerPage.goto(`${BASE}/campaigns/new?demo=1`);
-    await expect(rescuerPage.locator("#pet-name")).toHaveValue("Luna");
+    await expect(rescuerPage.locator("#pet-name")).toHaveValue("Mocha");
     await rescuerPage.setInputFiles("#photos", path.resolve(__dirname, "../public/demo/pet-demo.jpg"));
     await rescuerPage.setInputFiles("#bill", path.resolve(__dirname, "../public/demo/bill-demo.jpg"));
     await capture(rescuerPage, "campaign-form", vp.name);
@@ -98,8 +98,8 @@ for (const vp of VIEWPORTS) {
     await capture(rescuerPage, "bill-review", vp.name);
 
     // 4. Public campaign page (logged out).
-    await publicPage.goto(`${BASE}/campaigns/mochi-the-brave-kitten`);
-    await expect(publicPage.getByRole("heading", { name: "Help Mochi" })).toBeVisible();
+    await publicPage.goto(`${BASE}/campaigns/nibble-the-playful-kitten`);
+    await expect(publicPage.getByRole("heading", { name: "Help Nibble" })).toBeVisible();
     await expect(publicPage.locator(".sandbox-banner")).toContainText("SANDBOX PAYMENT");
     await capture(publicPage, "campaign-page", vp.name);
 
@@ -108,7 +108,7 @@ for (const vp of VIEWPORTS) {
     const reviewerPage = await reviewerCtx.newPage();
     await login(reviewerPage, "reviewer@demo.pawproof.my");
     await reviewerPage.goto(`${BASE}/reviewer/queue`);
-    await expect(reviewerPage.getByRole("heading", { name: "Biscuit" })).toBeVisible();
+    await expect(reviewerPage.getByRole("heading", { name: "Baobob" })).toBeVisible();
     await capture(reviewerPage, "reviewer-queue", vp.name);
 
     await publicCtx.close();

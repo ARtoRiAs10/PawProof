@@ -1,10 +1,15 @@
-"""Seed PawProof with entirely fictional demo data.
+"""Seed PawProof demo data.
 
 Usage (from backend/):
     .venv/bin/python scripts/seed.py
 
 This DROPS and recreates all tables. Never run against production data.
-All names, pets, clinics, bills and payments are made up.
+
+Pet profiles and stories come from a small, attributed subset of the public
+PetFinder.my Kaggle starter dataset (backend/data/petfinder_sample.csv, loaded
+through scripts/petfinder.py). Rescuer accounts, clinics, vet bills, pet
+placeholder photos, payments and donor updates are synthetic. No live
+PetFinder.my data is scraped.
 """
 
 from __future__ import annotations
@@ -16,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from datetime import UTC
+from datetime import UTC, datetime
 
 from pawproof_ml.synthetic import (
     alter_bill,
@@ -44,6 +49,7 @@ from app.services import ocr, redaction, storage
 from app.services.audit import log_audit
 from app.services.images import process_upload
 from app.services.integrity import run_integrity_checks
+from petfinder import load_seed_records
 
 DEMO_PASSWORD = "DemoPass123!"
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -220,184 +226,256 @@ def main() -> None:
         db.add_all([rescuer, rescuer2, reviewer, admin])
         db.flush()
 
-        # --- Approved campaign 1: Mochi (cat) ---
-        mochi_items = [
+        records = load_seed_records()
+        if len(records) < 4:
+            raise RuntimeError("PetFinder starter sample is missing expected demo rows")
+        nibble_rec, skippy_rec, baobob_rec, mocha_rec = records[:4]
+
+        # --- Approved campaign 1: Nibble (actual PetFinder starter profile) ---
+        nibble_items = [
             ("Consultation", 45.0),
             ("Blood test (CBC)", 85.0),
             ("X-ray", 120.0),
             ("IV drip", 60.0),
             ("Antibiotics", 38.0),
         ]
-        mochi_total = sum(a for _, a in mochi_items)  # 348.00
-        mochi = Campaign(
+        nibble_total = sum(a for _, a in nibble_items)  # 348.00
+        nibble_campaign = Campaign(
             rescuer_id=rescuer.id,
-            slug="mochi-the-brave-kitten",
-            pet_name="Mochi",
-            species="Cat",
-            breed="Domestic Shorthair",
-            pet_age="2 years",
-            story=(
-                "Mochi was found limping behind a wet market with a suspected fracture. "
-                "A kind feeder brought her to the clinic. She needs an X-ray, IV fluids and "
-                "a course of antibiotics before she can go to a foster home. Every ringgit "
-                "goes straight to the vet bill, and receipts are posted as updates."
-            ),
+            slug="nibble-the-playful-kitten",
+            pet_name=nibble_rec["pet_name"],
+            species=nibble_rec["species"],
+            breed=nibble_rec["breed"],
+            pet_age=nibble_rec["pet_age"],
+            story=nibble_rec["story"],
             vet_clinic="Harmony Vet Clinic (Demo)",
             goal_rm=450.0,
-            bill_total_rm=mochi_total,
+            bill_total_rm=nibble_total,
             status=CampaignStatus.APPROVED.value,
         )
-        db.add(mochi)
+        db.add(nibble_campaign)
         db.flush()
-        _store_image(mochi, ImageKind.PET.value, render_pet_photo(1, "Mochi", "cat"), db, "mochi-demo.jpg")
-        mochi_raw = image_to_bytes(render_bill(11, items=mochi_items, clinic="Harmony Vet Clinic (Demo)", pet_name="Mochi"), quality=88)
-        _store_bill(mochi, mochi_raw, db, items=mochi_items)
+        _store_image(
+            nibble_campaign,
+            ImageKind.PET.value,
+            render_pet_photo(1, nibble_rec["pet_name"], nibble_rec["species"].lower()),
+            db,
+            "nibble-demo.jpg",
+        )
+        nibble_raw = image_to_bytes(
+            render_bill(
+                11,
+                items=nibble_items,
+                clinic="Harmony Vet Clinic (Demo)",
+                pet_name=nibble_rec["pet_name"],
+            ),
+            quality=88,
+        )
+        _store_bill(nibble_campaign, nibble_raw, db, items=nibble_items)
         db.add_all(
             [
-                SandboxPayment(campaign_id=mochi.id, donor_name="Aina", amount_rm=100.0, reference="SBX-DEMO0001"),
-                SandboxPayment(campaign_id=mochi.id, donor_name="Anonymous", amount_rm=80.0, reference="SBX-DEMO0002"),
+                SandboxPayment(
+                    campaign_id=nibble_campaign.id,
+                    donor_name="Aina",
+                    amount_rm=100.0,
+                    reference="SBX-DEMO0001",
+                ),
+                SandboxPayment(
+                    campaign_id=nibble_campaign.id,
+                    donor_name="Anonymous",
+                    amount_rm=80.0,
+                    reference="SBX-DEMO0002",
+                ),
                 DonorUpdate(
-                    campaign_id=mochi.id,
+                    campaign_id=nibble_campaign.id,
                     author_id=rescuer.id,
-                    body="Mochi's X-ray is done and the vet is optimistic! Surgery is scheduled for Friday. Thank you for the support so far. (Demo update)",
+                    body=(
+                        "Nibble's X-ray is done and the vet is optimistic! Treatment is "
+                        "scheduled for Friday. Thank you for the support so far. (Demo update)"
+                    ),
                 ),
             ]
         )
-        from datetime import datetime
+        nibble_campaign.submitted_at = datetime(2026, 1, 5, 9, 0, tzinfo=UTC)
+        nibble_campaign.decided_at = datetime(2026, 1, 5, 15, 30, tzinfo=UTC)
+        nibble_campaign.public_at = datetime(2026, 1, 5, 15, 30, tzinfo=UTC)
 
-        mochi.submitted_at = datetime(2026, 1, 5, 9, 0, tzinfo=UTC)
-        mochi.decided_at = datetime(2026, 1, 5, 15, 30, tzinfo=UTC)
-        mochi.public_at = datetime(2026, 1, 5, 15, 30, tzinfo=UTC)
-
-        # --- Approved campaign 2: Coco (rabbit) ---
-        coco_items = [
+        # --- Approved campaign 2: Skippy (actual PetFinder starter profile) ---
+        skippy_items = [
             ("Consultation", 40.0),
             ("Dental trimming", 130.0),
             ("Medication", 55.0),
         ]
-        coco_total = sum(a for _, a in coco_items)
-        coco = Campaign(
+        skippy_total = sum(a for _, a in skippy_items)
+        skippy_campaign = Campaign(
             rescuer_id=rescuer2.id,
-            slug="coco-hopeful-bunny",
-            pet_name="Coco",
-            species="Rabbit",
-            breed="Mixed",
-            pet_age="1 year",
-            story=(
-                "Coco stopped eating and was grinding his teeth in pain. The vet found overgrown "
-                "molars that needed trimming under sedation. Coco is now home and eating hay again, "
-                "but the bill is still open. The full cost breakdown is shown below. (Demo story)"
-            ),
+            slug="skippy-the-friendly-dog",
+            pet_name=skippy_rec["pet_name"],
+            species=skippy_rec["species"],
+            breed=skippy_rec["breed"],
+            pet_age=skippy_rec["pet_age"],
+            story=skippy_rec["story"],
             vet_clinic="Taman Paws Animal Hospital (Demo)",
             goal_rm=260.0,
-            bill_total_rm=coco_total,
+            bill_total_rm=skippy_total,
             status=CampaignStatus.APPROVED.value,
             submitted_at=datetime(2026, 1, 8, 10, 0, tzinfo=UTC),
             decided_at=datetime(2026, 1, 8, 17, 0, tzinfo=UTC),
             public_at=datetime(2026, 1, 8, 17, 0, tzinfo=UTC),
         )
-        db.add(coco)
+        db.add(skippy_campaign)
         db.flush()
-        _store_image(coco, ImageKind.PET.value, render_pet_photo(2, "Coco", "rabbit"), db, "coco-demo.jpg")
-        coco_raw = image_to_bytes(render_bill(12, items=coco_items, clinic="Taman Paws Animal Hospital (Demo)", pet_name="Coco"), quality=88)
-        _store_bill(coco, coco_raw, db, items=coco_items)
+        _store_image(
+            skippy_campaign,
+            ImageKind.PET.value,
+            render_pet_photo(2, skippy_rec["pet_name"], skippy_rec["species"].lower()),
+            db,
+            "skippy-demo.jpg",
+        )
+        skippy_raw = image_to_bytes(
+            render_bill(
+                12,
+                items=skippy_items,
+                clinic="Taman Paws Animal Hospital (Demo)",
+                pet_name=skippy_rec["pet_name"],
+            ),
+            quality=88,
+        )
+        _store_bill(skippy_campaign, skippy_raw, db, items=skippy_items)
         db.add_all(
             [
-                SandboxPayment(campaign_id=coco.id, donor_name="Wei Ming", amount_rm=150.0, reference="SBX-DEMO0003"),
-                SandboxPayment(campaign_id=coco.id, donor_name="Priya", amount_rm=110.0, reference="SBX-DEMO0004"),
+                SandboxPayment(
+                    campaign_id=skippy_campaign.id,
+                    donor_name="Wei Ming",
+                    amount_rm=150.0,
+                    reference="SBX-DEMO0003",
+                ),
+                SandboxPayment(
+                    campaign_id=skippy_campaign.id,
+                    donor_name="Priya",
+                    amount_rm=110.0,
+                    reference="SBX-DEMO0004",
+                ),
                 DonorUpdate(
-                    campaign_id=coco.id,
+                    campaign_id=skippy_campaign.id,
                     author_id=rescuer2.id,
-                    body="Coco finished his medication and is eating normally again. Receipts are attached to the campaign. (Demo update)",
+                    body=(
+                        "Skippy finished her medication and is eating normally again. "
+                        "Receipts are attached to the campaign. (Demo update)"
+                    ),
                 ),
             ]
         )
 
-        # --- Submitted campaign for reviewer queue: Biscuit (dog) with flags ---
-        biscuit_items = [("Consultation", 50.0), ("X-ray", 120.0), ("IV drip", 60.0)]
-        biscuit = Campaign(
+        # --- Submitted campaign for reviewer queue: Baobob, with flags ---
+        baobob_items = [("Consultation", 50.0), ("X-ray", 120.0), ("IV drip", 60.0)]
+        baobob = Campaign(
             rescuer_id=rescuer.id,
-            slug="biscuit-roadside-rescue",
-            pet_name="Biscuit",
-            species="Dog",
-            breed="Mixed Breed",
-            pet_age="4 years",
-            story=(
-                "Biscuit was hit by a motorbike near a construction site and could not stand on his "
-                "back leg. A passer-by rushed him to the clinic. The bill total looks higher than "
-                "the listed items, so we are checking the receipt with the clinic. (Demo story)"
-            ),
+            slug="baobob-street-puppy",
+            pet_name=baobob_rec["pet_name"],
+            species=baobob_rec["species"],
+            breed=baobob_rec["breed"],
+            pet_age=baobob_rec["pet_age"],
+            story=baobob_rec["story"],
             vet_clinic="Riverbank Veterinary (Demo)",
             goal_rm=500.0,
             bill_total_rm=620.0,
             status=CampaignStatus.SUBMITTED.value,
             submitted_at=datetime(2026, 1, 10, 8, 15, tzinfo=UTC),
         )
-        db.add(biscuit)
+        db.add(baobob)
         db.flush()
-        # Deliberately reuse Mochi's demo photo and an altered bill to exercise flags.
+        # Deliberately reuse Nibble's demo placeholder photo and alter the bill to exercise flags.
         _store_image(
-            biscuit,
+            baobob,
             ImageKind.PET.value,
-            render_pet_photo(1, "Mochi", "cat"),
+            render_pet_photo(1, nibble_rec["pet_name"], nibble_rec["species"].lower()),
             db,
-            "reused-mochi-demo.jpg",
+            "reused-nibble-demo.jpg",
         )
         _store_image(
-            biscuit,
+            baobob,
             ImageKind.PET.value,
-            render_pet_photo(3, "Biscuit", "dog"),
+            render_pet_photo(3, baobob_rec["pet_name"], baobob_rec["species"].lower()),
             db,
-            "biscuit-demo.jpg",
+            "baobob-demo.jpg",
         )
-        base_bill = render_bill(13, items=biscuit_items, total=620.0, clinic="Riverbank Veterinary (Demo)", pet_name="Biscuit")
+        base_bill = render_bill(
+            13,
+            items=baobob_items,
+            total=620.0,
+            clinic="Riverbank Veterinary (Demo)",
+            pet_name=baobob_rec["pet_name"],
+        )
         altered = alter_bill(bytes_to_image(image_to_bytes(base_bill, quality=95)), 13)
         # Simulate an edit saved by an image editor: EXIF still carries a Software tag.
         exif = Image.Exif()
         exif[0x0131] = "PawProof Demo Editor"
         buf = io.BytesIO()
         altered.save(buf, format="JPEG", quality=82, exif=exif)
-        biscuit_raw = buf.getvalue()
-        _store_bill(biscuit, biscuit_raw, db, items=biscuit_items, corrected_total=620.0)
-        # Mark as submitted and run the real integrity checks (cannot be confirmed yet).
-        biscuit.bill.confirmed = True
-        run_integrity_checks(db, biscuit)
-        log_audit(db, rescuer.id, "campaign_submitted", "campaign", biscuit.id)
+        baobob_raw = buf.getvalue()
+        _store_bill(baobob, baobob_raw, db, items=baobob_items, corrected_total=620.0)
+        baobob.bill.confirmed = True
+        run_integrity_checks(db, baobob)
+        log_audit(db, rescuer.id, "campaign_submitted", "campaign", baobob.id)
         db.commit()
 
-        # --- Draft campaign: Luna (cat) ---
-        luna = Campaign(
+        # --- Draft campaign: Mocha (actual PetFinder starter profile) ---
+        mocha_campaign = Campaign(
             rescuer_id=rescuer.id,
-            slug="luna-needs-a-checkup",
-            pet_name="Luna",
-            species="Cat",
-            breed="Domestic Shorthair",
-            pet_age="8 months",
-            story="Luna has a persistent cough and needs a check-up. Draft campaign — story will be expanded. (Demo story)",
+            slug="mocha-the-siamese",
+            pet_name=mocha_rec["pet_name"],
+            species=mocha_rec["species"],
+            breed=mocha_rec["breed"],
+            pet_age=mocha_rec["pet_age"],
+            story=mocha_rec["story"],
             vet_clinic="Harmony Vet Clinic (Demo)",
-            goal_rm=200.0,
+            goal_rm=300.0,
             status=CampaignStatus.DRAFT.value,
         )
-        db.add(luna)
+        db.add(mocha_campaign)
         db.flush()
-        _store_image(luna, ImageKind.PET.value, render_pet_photo(4, "Luna", "cat"), db, "luna-demo.jpg")
-        luna_items = [("Consultation", 45.0), ("Blood test (CBC)", 85.0), ("Medication", 38.0)]
-        luna_raw = image_to_bytes(
-            render_bill(15, items=luna_items, clinic="Harmony Vet Clinic (Demo)", pet_name="Luna"),
+        _store_image(
+            mocha_campaign,
+            ImageKind.PET.value,
+            render_pet_photo(4, mocha_rec["pet_name"], mocha_rec["species"].lower()),
+            db,
+            "mocha-demo.jpg",
+        )
+        mocha_items = [("Consultation", 45.0), ("Blood test (CBC)", 85.0), ("Medication", 38.0)]
+        mocha_raw = image_to_bytes(
+            render_bill(
+                15,
+                items=mocha_items,
+                clinic="Harmony Vet Clinic (Demo)",
+                pet_name=mocha_rec["pet_name"],
+            ),
             quality=88,
         )
         # Unconfirmed OCR result so the rescuer can practise correcting it.
-        luna_bill = _store_bill(luna, luna_raw, db, items=None)
-        luna.bill_total_rm = luna_bill.ocr_total_rm
+        mocha_bill = _store_bill(mocha_campaign, mocha_raw, db, items=None)
+        mocha_campaign.bill_total_rm = mocha_bill.ocr_total_rm
 
-        log_audit(db, admin.id, "demo_seeded", "system", None, {"demo": True})
+        log_audit(
+            db,
+            admin.id,
+            "demo_seeded",
+            "system",
+            None,
+            {
+                "demo": True,
+                "pet_profiles": "PetFinder.my Kaggle starter sample (petfinder-mini.csv rows 0,41,136,97)",
+                "bills_and_payments": "synthetic",
+            },
+        )
         db.commit()
-        print("Seeded demo data:")
+        print("Seeded demo data (actual PetFinder starter profiles + synthetic bills):")
         print("  rescuer@demo.pawproof.my / DemoPass123!")
         print("  reviewer@demo.pawproof.my / DemoPass123!")
         print("  admin@demo.pawproof.my / DemoPass123!")
-        print("  Approved: /campaigns/mochi-the-brave-kitten, /campaigns/coco-hopeful-bunny")
-        print("  Reviewer queue: Biscuit (submitted, flagged)")
+        print("  Approved: /campaigns/nibble-the-playful-kitten, /campaigns/skippy-the-friendly-dog")
+        print("  Reviewer queue: Baobob (submitted, flagged)")
+        print("  Draft: /campaigns/manage/4/bill-review (Mocha)")
     finally:
         db.close()
 

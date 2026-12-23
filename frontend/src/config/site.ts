@@ -3,7 +3,7 @@ export const siteConfig = {
   name: "PawProof",
   tagline: "Vet-bill fundraising with receipts people can trust.",
   demoLabel: "Demo",
-  demoBanner: "Demo — synthetic data only · sandbox payments, no real money",
+  demoBanner: "Demo — PetFinder Kaggle starter profiles + synthetic bills · sandbox payments, no real money",
   currency: "RM",
   maxPetPhotos: 6,
   nav: {
@@ -21,14 +21,14 @@ export const siteConfig = {
     { role: "admin", label: "Demo admin", email: "admin@demo.pawproof.my", password: "DemoPass123!" },
   ],
   demoFormValues: {
-    petName: "Luna",
+    petName: "Mocha",
     species: "Cat",
-    breed: "Domestic Shorthair",
+    breed: "Siamese",
     petAge: "8 months",
     vetClinic: "Harmony Vet Clinic (Demo)",
-    goalRm: "200",
+    goalRm: "300",
     story:
-      "Luna was found sneezing under a parked car near our housing area. The vet suspects a respiratory infection and wants to run a blood test and start antibiotics. Every ringgit raised goes straight to the clinic bill, and I will post the receipt as an update. (Demo story)",
+      "Mocha is very playful and energetic cat. he will play 24/7. He is a handsome with amazing fur and white eye color. Eventhough he loves playing, he loves to be pampered :) he is toilet trained and loves blackwood :)\n\n(Demo profile from the public PetFinder.my Kaggle starter dataset; the vet bill, clinic and payments in this campaign are synthetic.)",
   },
   home: {
     eyebrow: "For animal rescuers in Malaysia",
@@ -62,6 +62,8 @@ export const siteConfig = {
       { title: "Sandbox payments", body: "Clearly labelled demo payments. No real money changes hands." },
     ],
     campaignsTitle: "Campaigns needing help",
+    campaignsSubtitle:
+      "Every campaign is human-reviewed before it appears here. Profiles use public PetFinder starter data; bills are synthetic demo documents.",
     campaignsEmpty: "No approved campaigns yet. Be the first to start one!",
     loading: "Loading campaigns…",
   },
@@ -233,6 +235,7 @@ export const siteConfig = {
     backHome: "Back to home",
     notFoundTitle: "Page not found",
     notFoundBody: "The page you are looking for does not exist.",
-    footerNote: "PawProof is a demonstration project. All people, pets, clinics and payments are synthetic.",
+    footerNote:
+      "PawProof is a demonstration project. Pet profiles are a sample of the public PetFinder.my Kaggle starter dataset; rescuer accounts, vet bills, photos, clinics and payments are synthetic.",
   },
 } as const;

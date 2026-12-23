@@ -20,7 +20,7 @@ demo deployment.
 | Review integrity | Immutable-style `ReviewAction` + `AuditLog` rows record actor, action, reason and timestamp. Integrity checks only flag; reviewers decide. |
 | Payments | Sandbox only. No payment provider keys, no card/bank fields, no real transfers; responses and UI carry explicit sandbox labels. |
 | Headers / errors | `X-Content-Type-Options: nosniff`, `Referrer-Policy`, requested `X-Request-ID`; unhandled errors return generic 500 and are logged server-side. |
-| Demo data | Seed/fixtures/evaluation images are generated or handwritten fiction; no scraping. |
+| Demo data | Bills, accounts, clinics, payments, evaluation images and placeholder photos are generated/synthetic. Seeded pet profiles use four attributed rows of the public PetFinder.my Kaggle starter dataset loaded via `scripts/petfinder.py`, which strips email/URL/phone patterns; no live scraping or API calls are made. |
 
 ## Threat model highlights
 

@@ -30,8 +30,8 @@ test("public pages pass axe accessibility checks", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
   await expectNoSeriousViolations(page, "login");
 
-  await page.goto("/campaigns/mochi-the-brave-kitten");
-  await expect(page.getByRole("heading", { name: "Help Mochi" })).toBeVisible();
+  await page.goto("/campaigns/nibble-the-playful-kitten");
+  await expect(page.getByRole("heading", { name: "Help Nibble" })).toBeVisible();
   await expectNoSeriousViolations(page, "public campaign");
 });
 
@@ -43,7 +43,7 @@ test("logged-in pages pass axe accessibility checks", async ({ page }) => {
   await expectNoSeriousViolations(page, "dashboard");
 
   await page.goto("/campaigns/new?demo=1");
-  await expect(page.locator("#pet-name")).toHaveValue("Luna");
+  await expect(page.locator("#pet-name")).toHaveValue("Mocha");
   await expectNoSeriousViolations(page, "campaign form");
 
   const draftId = await page.evaluate(async () => {
@@ -61,6 +61,6 @@ test("logged-in pages pass axe accessibility checks", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Use this account" }).nth(1).click();
   await expect(page).toHaveURL(/\/reviewer\/queue$/);
-  await expect(page.getByRole("heading", { name: "Biscuit" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Baobob" })).toBeVisible();
   await expectNoSeriousViolations(page, "reviewer queue");
 });

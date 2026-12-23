@@ -1,0 +1,18 @@
+PawProof
+Copyright 2026 ARtoRiAs10 and PawProof contributors
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party data notice
+-----------------------
+backend/data/petfinder_sample.csv contains a small, unmodified subset (rows 0, 41,
+136 and 97, plus header) of the public PetFinder.my Adoption Prediction starter
+dataset distributed through Kaggle as part of the "PetFinder.my - AI Fur Good"
+competition ("petfinder-mini.csv"). That dataset remains the property of its
+original owners and is subject to its original Kaggle competition/data terms.
+It is included here only as a tiny, attributed sample for reproducible demo
+seeding. No live PetFinder.my website data was scraped or copied.
+
+All other people, rescue accounts, vet bills, clinic names, payments, images and
+ML evaluation documents in this repository are synthetic/fictional, except where
+explicitly attributed.

@@ -8,12 +8,16 @@ bill, automatic checks flag possible problems, a human reviewer approves or reje
 campaign with a full audit trail, and approved campaigns get a public page with a cost
 breakdown, progress, share button, donor updates and **sandbox-only** payments.
 
-> **Demo notice:** every page carries a "Demo" label. All seeded people, pets, clinics,
-> images, bills and payments are synthetic and made up. Nothing was scraped from
-> petfinder.my or anywhere else. Payments are sandbox records only — no real money moves
-> and no payment provider is connected.
+> **Demo notice:** every page carries a "Demo" label. Pet profiles and story text for
+> seeded campaigns come from a small, attributed subset of the public **PetFinder.my
+> Adoption Prediction Kaggle starter dataset** (`backend/data/petfinder_sample.csv`,
+> unmodified rows from `petfinder-mini.csv`). Rescuer accounts, clinics, pet placeholder
+> photos, vet bills, payments and donor updates are synthetic. **No live PetFinder.my
+> website or API was scraped.** Payments are sandbox records only — no real money moves
+> and no payment provider is connected. Code is Apache-2.0 licensed (see `LICENSE` /
+> `NOTICE`; the PetFinder starter data retains its original ownership and terms).
 
-![Tests](https://img.shields.io/badge/tests-backend%2024%20%C2%B7%20ML%204%20%C2%B7%20unit%206%20%C2%B7%20e2e%204-brightgreen)
+![Tests](https://img.shields.io/badge/tests-backend%2026%20%C2%B7%20ML%204%20%C2%B7%20unit%206%20%C2%B7%20e2e%204-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Next.js%20%2B%20FastAPI%20%2B%20PostgreSQL%20%2B%20Docker-blue)
 
 ## Screenshots
@@ -93,11 +97,24 @@ Open <http://localhost:3000>. The frontend proxies `/api/*` to `API_URL`
 
 The login page also has one-click demo buttons. Seeded campaigns:
 
-- `/campaigns/mochi-the-brave-kitten` — approved, partially funded (cat).
-- `/campaigns/coco-hopeful-bunny` — approved, fully funded (rabbit).
-- `/campaigns/manage/4/bill-review` — rescuer draft with unconfirmed OCR bill (Luna).
-- Reviewer queue — Biscuit, submitted with totals mismatch, reused/near-duplicate images
-  and an editing-signal flag.
+- `/campaigns/nibble-the-playful-kitten` — approved, partially funded (Nibble, cat).
+- `/campaigns/skippy-the-friendly-dog` — approved, fully funded (Skippy, dog).
+- `/campaigns/manage/4/bill-review` — rescuer draft with unconfirmed OCR bill (Mocha, cat).
+- Reviewer queue — Baobob (dog), submitted with totals mismatch, reused/near-duplicate
+  images and an editing-signal flag.
+
+Seeded pet names, species, breeds, ages, health attributes and descriptions are actual
+rows from the public PetFinder Kaggle starter sample; the vet bills, clinic names,
+rescuer accounts, payments and placeholder pet drawings are synthetic. `seed.py` loads
+them through [`backend/scripts/petfinder.py`](./backend/scripts/petfinder.py), which also
+sanitises contact details. To extract a different subset from a local copy of
+`petfinder-mini.csv`:
+
+```bash
+cd backend
+PETFINDER_CSV=/path/to/petfinder-mini.csv .venv/bin/python scripts/petfinder.py \
+  --extract --indices 0,41,136,97 --show
+```
 
 ### Docker Compose (full stack)
 
@@ -134,12 +151,24 @@ with PostgreSQL and Tesseract, and uploads screenshots as artifacts.
 
 Current test coverage in this repo:
 
-- **Backend:** 24 pytest tests covering auth, roles, CSRF, uploads (metadata stripping,
+- **Backend:** 26 pytest tests covering auth, roles, CSRF, uploads (metadata stripping,
   re-encoding, malicious files), private access, OCR parsing, redaction, integrity flags,
-  review workflow, audit log, sandbox payments, public visibility and rate limiter.
+  review workflow, audit log, sandbox payments, public visibility, rate limiter and the
+  PetFinder starter-data loader/sanitiser.
 - **ML:** 4 tests for hashing, reuse variants, features and deterministic evaluation.
 - **Frontend:** 6 Vitest unit tests, 4 Playwright tests (full rescuer → reviewer → donor
   journey, error/empty/role-guard states, and axe WCAG A/AA checks on key pages).
+
+## Data provenance
+
+- **Pet profiles/stories:** four unmodified rows (0, 41, 136, 97) from the public
+  `petfinder-mini.csv` Adoption Prediction starter dataset for the Kaggle competition
+  "PetFinder.my - AI Fur Good", stored in `backend/data/petfinder_sample.csv` and loaded
+  via `backend/scripts/petfinder.py`. Contact patterns are stripped at load time.
+- **Everything else:** synthetic/fictional — rescuer accounts, clinics, vet bills, pet
+  placeholder drawings, sandbox payments, donor updates, ML evaluation documents.
+- **No scraping:** the live PetFinder.my site/API is never called; the data is the local
+  Kaggle starter sample only. See `NOTICE` for attribution and the Apache-2.0 license.
 
 ## ML evaluation summary (actual numbers)
 
@@ -173,7 +202,9 @@ PawProof/
 │   │   │                    review actions, audit logs, sandbox payments, updates
 │   │   ├── schemas.py       Pydantic inputs/outputs
 │   │   └── main.py          app wiring, CSRF/rate-limit/logging middleware
-│   ├── scripts/             seed.py (synthetic demo data), init_db.py
+│   ├── scripts/             seed.py, petfinder.py (actual starter-data loader),
+│   │                        init_db.py
+│   ├── data/                petfinder_sample.csv (attributed 4-row subset) + README
 │   ├── tests/               pytest unit + integration tests
 │   └── Dockerfile
 ├── ml/                      standalone ML module (installed editable by backend)
@@ -195,6 +226,8 @@ PawProof/
 ├── screenshots/             generated 390px + 1440px screenshots
 ├── .github/workflows/ci.yml
 ├── docker-compose.yml
+├── LICENSE                  Apache License 2.0 (code)
+├── NOTICE                   third-party data attribution
 ├── Makefile
 └── .env.example
 ```
@@ -228,4 +261,14 @@ PawProof/
   S3/MinIO with signed URLs for scale.
 - Payments are **sandbox only** by design for this competition demo. No real payment
   integration exists.
-- Screenshots and seed data are synthetic; the demo pet photos are drawn placeholders.
+- Seeded pet profiles/stories use four attributed rows of the public PetFinder Kaggle
+  starter dataset; **no live website data is scraped**. Vet bills, accounts, clinics,
+  payments, ML documents and drawn pet photos are synthetic. See `NOTICE`.
+- The PetFinder starter data is included only as a tiny attributed sample and remains
+  subject to its original owners' / Kaggle competition terms; code is Apache-2.0.
+
+## License
+
+Code and original documentation are licensed under the **Apache License 2.0** (`LICENSE`).
+See `NOTICE` for third-party data attribution (the small PetFinder.my Kaggle starter-data
+sample retains its original ownership and terms).

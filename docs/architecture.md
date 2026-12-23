@@ -101,6 +101,9 @@ campaign's status; a reviewer must act.
 - `tamper_model.py`: logistic-regression pipeline with standardisation; artifact at
   `ml/artifacts/tamper_model.pkl`.
 - `synthetic.py`: deterministic synthetic bill/pet generators (no real or scraped data).
+  Seeded campaign pet profiles use four attributed rows from the public PetFinder.my
+  Kaggle starter dataset (`backend/data/petfinder_sample.csv`), loaded through
+  `backend/scripts/petfinder.py`; bills and payments remain synthetic.
 
 `evaluation/run_eval.py` builds fixed synthetic train/validation/test splits, compares
 each candidate to a simple baseline, and writes `ml/artifacts/metrics.json` and
