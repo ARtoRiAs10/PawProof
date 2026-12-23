@@ -19,6 +19,15 @@ breakdown, progress, share button, donor updates and **sandbox-only** payments.
 
 ![Tests](https://img.shields.io/badge/tests-backend%2026%20%C2%B7%20ML%204%20%C2%B7%20unit%206%20%C2%B7%20e2e%204-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Next.js%20%2B%20FastAPI%20%2B%20PostgreSQL%20%2B%20Docker-blue)
+![License](https://img.shields.io/badge/license-Apache--2.0-green)
+
+**Live static showcase (GitHub Pages):** https://artorias10.github.io/PawProof/
+
+> The GitHub Pages build is a **browser-only static showcase**. GitHub Pages cannot run
+> FastAPI, so API calls are simulated in your browser (localStorage) from the same seeded
+> demo data: demo logins, bill review, reviewer decisions, updates and sandbox donations
+> work without a server, and reset when storage is cleared. The full stack runs locally or
+> with Docker Compose as described below. No real money or network requests are involved.
 
 ## Screenshots
 
@@ -146,7 +155,9 @@ cd frontend && PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 npx playwright test --c
 ```
 
 `make` exposes the same targets (`make test-backend`, `make test-ml`, `make test-frontend`,
-`make test-e2e`, `make screenshots`). GitHub Actions runs all of these on every push/PR
+`make test-e2e`, `make screenshots`). The static GitHub Pages showcase is rebuilt with
+`make export-static-demo && make build-static` (or automatically by
+`.github/workflows/pages.yml` on pushes to `main`). GitHub Actions runs all of these on every push/PR
 with PostgreSQL and Tesseract, and uploads screenshots as artifacts.
 
 Current test coverage in this repo:
@@ -217,7 +228,10 @@ PawProof/
 │   │                        reviewer queue/detail, public campaign)
 │   ├── src/components/      layout, badges, states, findings, share, progress
 │   ├── src/config/          site.ts (copy/settings), theme.css (colours/tokens)
-│   ├── src/lib/             api client with CSRF, auth context, formatting, types
+│   ├── src/lib/             api client with CSRF, auth context, formatting, types,
+│   │                        staticDemo.ts (browser-only API shim for GitHub Pages)
+│   ├── src/data/            staticDemo.json (exported seeded demo data)
+│   ├── public/static-demo/  demo media used by the static showcase
 │   ├── scripts/             Playwright screenshot capture
 │   ├── tests/unit/          Vitest
 │   ├── tests/e2e/           Playwright flow + axe accessibility
@@ -225,6 +239,7 @@ PawProof/
 ├── docs/                    architecture, security, ML evaluation, cost estimate
 ├── screenshots/             generated 390px + 1440px screenshots
 ├── .github/workflows/ci.yml
+├── .github/workflows/pages.yml   # builds + deploys the static showcase to GitHub Pages
 ├── docker-compose.yml
 ├── LICENSE                  Apache License 2.0 (code)
 ├── NOTICE                   third-party data attribution

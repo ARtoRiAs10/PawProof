@@ -1,0 +1,589 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "rescuer@demo.pawproof.my",
+      "name": "Aisyah Rahman",
+      "role": "rescuer",
+      "created_at": "2026-12-23T10:38:24.998720+00:00"
+    },
+    {
+      "id": 2,
+      "email": "rescuer2@demo.pawproof.my",
+      "name": "Farid Hassan",
+      "role": "rescuer",
+      "created_at": "2026-12-23T10:38:24.998727+00:00"
+    },
+    {
+      "id": 3,
+      "email": "reviewer@demo.pawproof.my",
+      "name": "Daniel Lim",
+      "role": "reviewer",
+      "created_at": "2026-12-23T10:38:24.998729+00:00"
+    },
+    {
+      "id": 4,
+      "email": "admin@demo.pawproof.my",
+      "name": "Sofia Tan",
+      "role": "admin",
+      "created_at": "2026-12-23T10:38:24.998730+00:00"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 1,
+      "rescuer_id": 1,
+      "rescuer_name": "Aisyah Rahman",
+      "slug": "nibble-the-playful-kitten",
+      "pet_name": "Nibble",
+      "species": "Cat",
+      "breed": "Tabby",
+      "pet_age": "3 months",
+      "story": "Nibble is a 3+ month old ball of cuteness. He is energetic and playful. I rescued a couple of cats a few months ago but could not get them neutered in time as the clinic was fully scheduled. The result was this little kitty. I do not have enough space and funds to care for more cats in my household. Looking for responsible people to take over Nibble's care.\n\n(Demo profile from the public PetFinder.my Kaggle starter dataset; the vet bill, clinic and payments in this campaign are synthetic.)",
+      "vet_clinic": "Harmony Vet Clinic (Demo)",
+      "goal_rm": 450.0,
+      "bill_total_rm": 348.0,
+      "status": "approved",
+      "risk_level": "none",
+      "created_at": "2026-12-23T10:38:25.004728+00:00",
+      "updated_at": "2026-12-23T10:38:28.956710+00:00",
+      "submitted_at": "2026-01-05T09:00:00+00:00",
+      "decided_at": "2026-01-05T15:30:00+00:00",
+      "public_at": "2026-01-05T15:30:00+00:00",
+      "images": [
+        {
+          "id": 1,
+          "kind": "pet",
+          "width": 900,
+          "height": 675,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/nibble-the-playful-kitten-pet-1.jpg"
+        },
+        {
+          "id": 2,
+          "kind": "bill",
+          "width": 440,
+          "height": 600,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/nibble-the-playful-kitten-bill-source-2.jpg"
+        }
+      ],
+      "bill": {
+        "id": 1,
+        "ocr_text": "re)\nClinic (Demo)\nHarmony Vet\ndocument - entirely synthetic\nDemo\nJalan Contoh, 50000 Kuala Lumpur\n12\nTel: 03-1234 5678 | demo@example.test\nWei Ming\nOwner: Tan\nPhone: 019-8812311\nPatient: Nibble (Demo pet)\nDate: 2026-01-12\nDescription \u2018Amount (RM)\nConsultation 45.00\nBlood test (CBC) 85.00\nXray 120.00\ndrip 60.00\nWV\nAntibiotics 38.00\nTOTAL RM 348.00\nThank you for caring for animals.",
+        "ocr_items": [
+          {
+            "description": "Consultation",
+            "amount": 45.0
+          },
+          {
+            "description": "Blood test (CBC)",
+            "amount": 85.0
+          },
+          {
+            "description": "Xray",
+            "amount": 120.0
+          },
+          {
+            "description": "drip",
+            "amount": 60.0
+          },
+          {
+            "description": "Antibiotics",
+            "amount": 38.0
+          }
+        ],
+        "ocr_total_rm": 348.0,
+        "ocr_confidence": 89.3,
+        "corrected_items": [
+          {
+            "description": "Consultation",
+            "amount": 45.0
+          },
+          {
+            "description": "Blood test (CBC)",
+            "amount": 85.0
+          },
+          {
+            "description": "X-ray",
+            "amount": 120.0
+          },
+          {
+            "description": "IV drip",
+            "amount": 60.0
+          },
+          {
+            "description": "Antibiotics",
+            "amount": 38.0
+          }
+        ],
+        "corrected_total_rm": 348.0,
+        "confirmed": true,
+        "redacted_fields": [
+          "address",
+          "email",
+          "owner_label",
+          "phone",
+          "postcode"
+        ],
+        "redacted_image_url": "/static-demo/media/nibble-the-playful-kitten-bill.jpg"
+      },
+      "findings": [],
+      "raised_rm": 180.0,
+      "review_actions": [],
+      "audit_logs": [],
+      "updates": [
+        {
+          "id": 1,
+          "body": "Nibble's X-ray is done and the vet is optimistic! Treatment is scheduled for Friday. Thank you for the support so far. (Demo update)",
+          "author_name": "Aisyah Rahman",
+          "author_id": 1,
+          "created_at": "2026-12-23T10:38:28.958538+00:00"
+        }
+      ],
+      "payments": [
+        {
+          "id": 1,
+          "donor_name": "Aina",
+          "amount_rm": 100.0,
+          "reference": "SBX-DEMO0001",
+          "status": "sandbox_completed",
+          "created_at": "2026-12-23T10:38:28.960662+00:00"
+        },
+        {
+          "id": 2,
+          "donor_name": "Anonymous",
+          "amount_rm": 80.0,
+          "reference": "SBX-DEMO0002",
+          "status": "sandbox_completed",
+          "created_at": "2026-12-23T10:38:28.960664+00:00"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rescuer_id": 2,
+      "rescuer_name": "Farid Hassan",
+      "slug": "skippy-the-friendly-dog",
+      "pet_name": "Skippy",
+      "species": "Dog",
+      "breed": "Mixed Breed",
+      "pet_age": "2 years",
+      "story": "Skippy is super friendly, great with kids, easy to handle, you can keep her in door due to her small size, and also she is toilet trained.\n\n(Demo profile from the public PetFinder.my Kaggle starter dataset; the vet bill, clinic and payments in this campaign are synthetic.)",
+      "vet_clinic": "Taman Paws Animal Hospital (Demo)",
+      "goal_rm": 260.0,
+      "bill_total_rm": 225.0,
+      "status": "approved",
+      "risk_level": "none",
+      "created_at": "2026-12-23T10:38:28.957445+00:00",
+      "updated_at": "2026-12-23T10:38:28.957447+00:00",
+      "submitted_at": "2026-01-08T10:00:00+00:00",
+      "decided_at": "2026-01-08T17:00:00+00:00",
+      "public_at": "2026-01-08T17:00:00+00:00",
+      "images": [
+        {
+          "id": 3,
+          "kind": "pet",
+          "width": 900,
+          "height": 675,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/skippy-the-friendly-dog-pet-3.jpg"
+        },
+        {
+          "id": 4,
+          "kind": "bill",
+          "width": 440,
+          "height": 600,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/skippy-the-friendly-dog-bill-source-4.jpg"
+        }
+      ],
+      "bill": {
+        "id": 2,
+        "ocr_text": "Animal Hospital (\nTaman Paws\ndocument - entirely synthetic\nDemo\n12 Jalan Contoh, 50000 Kuala Lumpur\nTel: 03-1234 5678 | demo@example.test\nPriya Nair\nOwner:\nPhone: 019-5512986\nPatient: Skippy (Demo pet)\nDate: 2026-01-13\n(RM)\nDescription \u2018Amount\nConsultation 40.00\nDental trimming 130.00\nMedication 55.00\nTOTAL RM 225.00\nThank you for caring for animals.",
+        "ocr_items": [
+          {
+            "description": "Consultation",
+            "amount": 40.0
+          },
+          {
+            "description": "Dental trimming",
+            "amount": 130.0
+          },
+          {
+            "description": "Medication",
+            "amount": 55.0
+          }
+        ],
+        "ocr_total_rm": 225.0,
+        "ocr_confidence": 93.8,
+        "corrected_items": [
+          {
+            "description": "Consultation",
+            "amount": 40.0
+          },
+          {
+            "description": "Dental trimming",
+            "amount": 130.0
+          },
+          {
+            "description": "Medication",
+            "amount": 55.0
+          }
+        ],
+        "corrected_total_rm": 225.0,
+        "confirmed": true,
+        "redacted_fields": [
+          "address",
+          "email",
+          "owner_label",
+          "phone",
+          "postcode"
+        ],
+        "redacted_image_url": "/static-demo/media/skippy-the-friendly-dog-bill.jpg"
+      },
+      "findings": [],
+      "raised_rm": 260.0,
+      "review_actions": [],
+      "audit_logs": [],
+      "updates": [
+        {
+          "id": 2,
+          "body": "Skippy finished her medication and is eating normally again. Receipts are attached to the campaign. (Demo update)",
+          "author_name": "Farid Hassan",
+          "author_id": 2,
+          "created_at": "2026-12-23T10:38:32.863057+00:00"
+        }
+      ],
+      "payments": [
+        {
+          "id": 3,
+          "donor_name": "Wei Ming",
+          "amount_rm": 150.0,
+          "reference": "SBX-DEMO0003",
+          "status": "sandbox_completed",
+          "created_at": "2026-12-23T10:38:32.863840+00:00"
+        },
+        {
+          "id": 4,
+          "donor_name": "Priya",
+          "amount_rm": 110.0,
+          "reference": "SBX-DEMO0004",
+          "status": "sandbox_completed",
+          "created_at": "2026-12-23T10:38:32.863842+00:00"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rescuer_id": 1,
+      "rescuer_name": "Aisyah Rahman",
+      "slug": "baobob-street-puppy",
+      "pet_name": "Baobob",
+      "species": "Dog",
+      "breed": "Mixed Breed",
+      "pet_age": "7 months",
+      "story": "This is Baobob, he's a cute and sweet puppy staying around the neighbourhood playground next to a semi busy street. He sleeps under cars when it rains and hides there too when he's nervous. I have been feeding and caring for Baobob for the past month, everyday. I have also been trying to train him and he shows promise. Now Baobob is looking for a good forever home.\n\n(Demo profile from the public PetFinder.my Kaggle starter dataset; the vet bill, clinic and payments in this campaign are synthetic.)",
+      "vet_clinic": "Riverbank Veterinary (Demo)",
+      "goal_rm": 500.0,
+      "bill_total_rm": 620.0,
+      "status": "submitted",
+      "risk_level": "high",
+      "created_at": "2026-12-23T10:38:32.862223+00:00",
+      "updated_at": "2026-12-23T10:38:36.429719+00:00",
+      "submitted_at": "2026-01-10T08:15:00+00:00",
+      "decided_at": null,
+      "public_at": null,
+      "images": [
+        {
+          "id": 5,
+          "kind": "pet",
+          "width": 900,
+          "height": 675,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/baobob-street-puppy-pet-5.jpg"
+        },
+        {
+          "id": 6,
+          "kind": "pet",
+          "width": 900,
+          "height": 675,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/baobob-street-puppy-pet-6.jpg"
+        },
+        {
+          "id": 7,
+          "kind": "bill",
+          "width": 440,
+          "height": 600,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/baobob-street-puppy-bill-source-7.jpg"
+        }
+      ],
+      "bill": {
+        "id": 3,
+        "ocr_text": "Riverbank Veterinary (Dem\ndocument - entirely synthetic\nDemo\nJalan Contoh, 50000 Kuala Lumpur\n12\nTel: 03-1234 5678 | demo@example.test\nAhmad Faiz\nOwner:\nPhone: 016-5878104\nPatient: Baobob (Demo pet)\nDate: 2026-01-14\nDescription \u2018Amount (RM)\nConsultation 50.00\nXray 120.00\ndrip 60.00\nWV\nTOTAL RM 905.60\nThank you for caring for animals.",
+        "ocr_items": [
+          {
+            "description": "Consultation",
+            "amount": 50.0
+          },
+          {
+            "description": "Xray",
+            "amount": 120.0
+          },
+          {
+            "description": "drip",
+            "amount": 60.0
+          }
+        ],
+        "ocr_total_rm": 905.6,
+        "ocr_confidence": 89.9,
+        "corrected_items": [
+          {
+            "description": "Consultation",
+            "amount": 50.0
+          },
+          {
+            "description": "X-ray",
+            "amount": 120.0
+          },
+          {
+            "description": "IV drip",
+            "amount": 60.0
+          }
+        ],
+        "corrected_total_rm": 620.0,
+        "confirmed": true,
+        "redacted_fields": [
+          "address",
+          "email",
+          "owner_label",
+          "phone",
+          "postcode"
+        ],
+        "redacted_image_url": "/static-demo/media/baobob-street-puppy-bill.jpg"
+      },
+      "findings": [
+        {
+          "id": 1,
+          "check_type": "totals_mismatch",
+          "severity": "high",
+          "message": "Line items add up to RM 230.00 but the bill total is RM 620.00.",
+          "details": {
+            "item_sum_rm": 230.0,
+            "stated_total_rm": 620.0,
+            "items": [
+              {
+                "description": "Consultation",
+                "amount": 50.0
+              },
+              {
+                "description": "X-ray",
+                "amount": 120.0
+              },
+              {
+                "description": "IV drip",
+                "amount": 60.0
+              }
+            ]
+          },
+          "created_at": "2026-12-23T10:38:36.422456+00:00"
+        },
+        {
+          "id": 2,
+          "check_type": "goal_below_bill",
+          "severity": "medium",
+          "message": "The fundraising goal (RM 500.00) is lower than the bill total (RM 620.00).",
+          "details": {
+            "goal_rm": 500.0,
+            "bill_total_rm": 620.0
+          },
+          "created_at": "2026-12-23T10:38:36.422462+00:00"
+        },
+        {
+          "id": 3,
+          "check_type": "reused_image",
+          "severity": "high",
+          "message": "This image is identical to another image already uploaded (campaign #1).",
+          "details": {
+            "image_id": 5,
+            "other_image_id": 1,
+            "other_campaign_id": 1,
+            "other_campaign_slug": "nibble-the-playful-kitten",
+            "match": "exact"
+          },
+          "created_at": "2026-12-23T10:38:36.422463+00:00"
+        },
+        {
+          "id": 4,
+          "check_type": "near_duplicate_image",
+          "severity": "medium",
+          "message": "Image looks very similar to another uploaded image (similarity 0.95).",
+          "details": {
+            "image_id": 7,
+            "other_image_id": 2,
+            "other_campaign_id": 1,
+            "other_campaign_slug": "nibble-the-playful-kitten",
+            "similarity": 0.9459,
+            "threshold": 0.93,
+            "dhash_distance": 7,
+            "match": "near_duplicate"
+          },
+          "created_at": "2026-12-23T10:38:36.422464+00:00"
+        },
+        {
+          "id": 5,
+          "check_type": "near_duplicate_image",
+          "severity": "medium",
+          "message": "Image looks very similar to another uploaded image (similarity 0.96).",
+          "details": {
+            "image_id": 7,
+            "other_image_id": 4,
+            "other_campaign_id": 2,
+            "other_campaign_slug": "skippy-the-friendly-dog",
+            "similarity": 0.956,
+            "threshold": 0.93,
+            "dhash_distance": 8,
+            "match": "near_duplicate"
+          },
+          "created_at": "2026-12-23T10:38:36.422464+00:00"
+        },
+        {
+          "id": 6,
+          "check_type": "editing_signal",
+          "severity": "medium",
+          "message": "Image shows possible editing/re-saving signals. This is only a prompt to inspect it closely.",
+          "details": {
+            "image_id": 7,
+            "reasons": [
+              "Original upload's EXIF contained an editing-software tag: PawProof Demo Editor"
+            ],
+            "heuristic_flagged": false,
+            "model_probability": 0.4697,
+            "model_available": true,
+            "exif_software_tag": "PawProof Demo Editor",
+            "had_exif": true
+          },
+          "created_at": "2026-12-23T10:38:36.422465+00:00"
+        }
+      ],
+      "raised_rm": 0,
+      "review_actions": [],
+      "audit_logs": [
+        {
+          "id": 1,
+          "actor_id": null,
+          "action": "integrity_checks_run",
+          "details": {
+            "findings": 6,
+            "risk_level": "high",
+            "check_types": [
+              "editing_signal",
+              "goal_below_bill",
+              "near_duplicate_image",
+              "reused_image",
+              "totals_mismatch"
+            ]
+          },
+          "created_at": "2026-12-23T10:38:36.428132+00:00"
+        },
+        {
+          "id": 2,
+          "actor_id": 1,
+          "action": "campaign_submitted",
+          "details": {},
+          "created_at": "2026-12-23T10:38:36.431998+00:00"
+        }
+      ],
+      "updates": [],
+      "payments": []
+    },
+    {
+      "id": 4,
+      "rescuer_id": 1,
+      "rescuer_name": "Aisyah Rahman",
+      "slug": "mocha-the-siamese",
+      "pet_name": "Mocha",
+      "species": "Cat",
+      "breed": "Siamese",
+      "pet_age": "8 months",
+      "story": "Mocha is very playful and energetic cat. he will play 24/7. He is a handsome with amazing fur and white eye color. Eventhough he loves playing, he loves to be pampered :) he is toilet trained and loves blackwood :)\n\n(Demo profile from the public PetFinder.my Kaggle starter dataset; the vet bill, clinic and payments in this campaign are synthetic.)",
+      "vet_clinic": "Harmony Vet Clinic (Demo)",
+      "goal_rm": 300.0,
+      "bill_total_rm": 168.0,
+      "status": "draft",
+      "risk_level": "none",
+      "created_at": "2026-12-23T10:38:36.434202+00:00",
+      "updated_at": "2026-12-23T10:38:40.237627+00:00",
+      "submitted_at": null,
+      "decided_at": null,
+      "public_at": null,
+      "images": [
+        {
+          "id": 8,
+          "kind": "pet",
+          "width": 900,
+          "height": 675,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/mocha-the-siamese-pet-8.jpg"
+        },
+        {
+          "id": 9,
+          "kind": "bill",
+          "width": 440,
+          "height": 600,
+          "mime": "image/jpeg",
+          "url": "/static-demo/media/mocha-the-siamese-bill-source-9.jpg"
+        }
+      ],
+      "bill": {
+        "id": 4,
+        "ocr_text": "re)\nClinic (Demo)\nHarmony Vet\ndocument - entirely synthetic\nDemo\nJalan Contoh, 50000 Kuala Lumpur\n12\nTel: 03-1234 5678 | demo@example.test\nAisyah\nOwner: Nur\nPhone: 015-1195533\nPatient: Mocha (Demo pet)\nDate: 2026-01-16\nDescription \u2018Amount (RM)\nConsultation 45.00\nBlood test (CBC) 85.00\nMedication 38.00\nTOTAL RM 168.00\nThank you for caring for animals.",
+        "ocr_items": [
+          {
+            "description": "Consultation",
+            "amount": 45.0
+          },
+          {
+            "description": "Blood test (CBC)",
+            "amount": 85.0
+          },
+          {
+            "description": "Medication",
+            "amount": 38.0
+          }
+        ],
+        "ocr_total_rm": 168.0,
+        "ocr_confidence": 92.2,
+        "corrected_items": null,
+        "corrected_total_rm": null,
+        "confirmed": false,
+        "redacted_fields": [
+          "address",
+          "email",
+          "owner_label",
+          "phone",
+          "postcode"
+        ],
+        "redacted_image_url": "/static-demo/media/mocha-the-siamese-bill.jpg"
+      },
+      "findings": [],
+      "raised_rm": 0,
+      "review_actions": [],
+      "audit_logs": [],
+      "updates": [],
+      "payments": []
+    }
+  ],
+  "nextIds": {
+    "campaign": 5,
+    "image": 1000,
+    "bill": 1000,
+    "finding": 1000,
+    "review": 1000,
+    "audit": 1000,
+    "update": 1000,
+    "payment": 1000
+  }
+}

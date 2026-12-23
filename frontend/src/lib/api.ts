@@ -1,5 +1,9 @@
 "use client";
 
+import { staticApiFetch } from "./staticDemo";
+
+const IS_STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
+
 let csrfToken: string | null = null;
 
 export class ApiError extends Error {
@@ -11,6 +15,7 @@ export class ApiError extends Error {
 }
 
 export async function ensureCsrf(force = false): Promise<string> {
+  if (IS_STATIC_DEMO) return "static-demo";
   if (!csrfToken || force) {
     const res = await fetch("/api/auth/csrf", { credentials: "include", cache: "no-store" });
     if (!res.ok) throw new ApiError(res.status, "Could not initialise session security token");
@@ -27,6 +32,9 @@ type Options = {
 };
 
 export async function apiFetch<T = unknown>(path: string, options: Options = {}): Promise<T> {
+  if (IS_STATIC_DEMO) {
+    return staticApiFetch<T>(path, options);
+  }
   const method = (options.method || "GET").toUpperCase();
   const headers: Record<string, string> = { Accept: "application/json" };
   let body: BodyInit | undefined;

@@ -10,7 +10,8 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "screenshots": "playwright test --config=playwright.screenshots.config.ts",
-    "postinstall": "playwright --version >/dev/null 2>&1 || true"
+    "postinstall": "playwright --version >/dev/null 2>&1 || true",
+    "build:static": "STATIC_EXPORT=1 NEXT_PUBLIC_STATIC_DEMO=1 NEXT_PUBLIC_BASE_PATH=/PawProof next build"
   },
   "dependencies": {
     "next": "16.5.3",

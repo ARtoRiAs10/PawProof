@@ -1,4 +1,4 @@
-.PHONY: help install dev-db seed backend-dev frontend-dev test-backend test-ml test-frontend test-e2e eval screenshots up down
+.PHONY: help install dev-db seed backend-dev frontend-dev test-backend test-ml test-frontend test-e2e eval screenshots export-static-demo build-static up down
 
 help:
 	@echo "PawProof targets:"
@@ -13,6 +13,8 @@ help:
 	@echo "  make test-e2e       Run Playwright end-to-end and accessibility tests"
 	@echo "  make eval           Regenerate docs/ml-evaluation.md from synthetic data"
 	@echo "  make screenshots    Capture /screenshots at 390px and 1440px"
+	@echo "  make export-static-demo  Export seeded demo data for the GitHub Pages build"
+	@echo "  make build-static   Build the static showcase into frontend/out"
 	@echo "  make up / down      Start/stop the full Docker Compose stack"
 
 install:
@@ -49,6 +51,12 @@ eval:
 
 screenshots:
 	cd frontend && npx playwright test --config=playwright.screenshots.config.ts
+
+export-static-demo:
+	cd backend && .venv/bin/python scripts/export_static_demo.py
+
+build-static:
+	cd frontend && npm run build:static
 
 up:
 	docker compose up --build -d
